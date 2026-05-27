@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>일상생활 필수 영어 회화 300</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F3EE; --surface: #FFFFFF; --surface2: #EEEBE4;
+  --border: rgba(0,0,0,0.09); --border-med: rgba(0,0,0,0.16);
+  --text: #1C1A16; --text2: #6A6660; --text3: #A9A59F;
+  --accent: #1C4E80; --accent-bg: #E6EFF8; --accent-text: #133760;
+  --purple: #534AB7; --purple-bg: #EEEDFE; --purple-text: #3C3489;
+  --teal: #0E6D55; --teal-bg: #E1F5EE; --teal-text: #085040;
+  --green: #3B6D11; --green-bg: #EAF3DE; --green-text: #27500A;
+  --amber: #854F0B; --amber-bg: #FAEEDA; --amber-text: #633806;
+  --r: 10px; --r-lg: 16px; --r-xl: 20px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); font-family: 'Noto Sans KR', sans-serif; color: var(--text); min-height: 100vh; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 32px 16px 60px; }
+
+/* 헤더 */
+.hd { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; gap: 12px; }
+.hd-title { font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 600; line-height: 1.3; }
+.hd-sub { font-size: 12px; color: var(--text3); margin-top: 4px; }
+.save-badge { font-size: 11px; color: var(--teal-text); background: var(--teal-bg); padding: 3px 9px; border-radius: 20px; border: 0.5px solid var(--teal); opacity: 0; transition: opacity .3s; white-space: nowrap; }
+.save-badge.show { opacity: 1; }
+
+/* 통계 */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
+.stat { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r); padding: 12px 10px; text-align: center; }
+.stat-n { font-size: 24px; font-weight: 700; line-height: 1; }
+.stat-l { font-size: 11px; color: var(--text3); margin-top: 4px; }
+.s상 { color: var(--purple); } .s중 { color: var(--teal); } .s하 { color: var(--green); } .srev { color: var(--amber); }
+
+/* 필터 바 */
+.fbar { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r); padding: 10px 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.fbar-lbl { font-size: 11px; color: var(--text3); }
+.fsep { width: 0.5px; height: 14px; background: var(--border-med); margin: 0 2px; }
+.fpill { padding: 4px 11px; border-radius: 20px; font-size: 12px; border: 0.5px solid var(--border-med); background: transparent; color: var(--text2); cursor: pointer; font-family: inherit; transition: all .15s; }
+.fpill:hover { background: var(--surface2); }
+.fpill.on-all  { background: var(--accent-bg);  color: var(--accent-text); border-color: var(--accent);  font-weight: 500; }
+.fpill.on-상   { background: var(--purple-bg);  color: var(--purple-text); border-color: var(--purple);  font-weight: 500; }
+.fpill.on-중   { background: var(--teal-bg);    color: var(--teal-text);   border-color: var(--teal);    font-weight: 500; }
+.fpill.on-하   { background: var(--green-bg);   color: var(--green-text);  border-color: var(--green);   font-weight: 500; }
+.fpill.on-none { background: var(--surface2);   color: var(--text2);       border-color: var(--border-med); font-weight: 500; }
+.fpill.on-rev  { background: var(--amber-bg);   color: var(--amber-text);  border-color: var(--amber);   font-weight: 500; }
+
+/* 섹션 필터 */
+.sbar { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r); padding: 10px 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+
+/* 카드 */
+.card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r-xl); overflow: hidden; margin-bottom: 14px; transition: border-color .2s; }
+.card:hover { border-color: var(--border-med); }
+.card-head { padding: 14px 20px 0; display: flex; justify-content: space-between; align-items: center; }
+.card-meta { display: flex; align-items: center; gap: 8px; }
+.card-no { font-size: 12px; color: var(--text3); }
+.card-section { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 10px; background: var(--accent-bg); color: var(--accent-text); }
+.badges { display: flex; gap: 5px; }
+.bdg { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 10px; }
+.bdg-상 { background: var(--purple-bg); color: var(--purple-text); }
+.bdg-중 { background: var(--teal-bg); color: var(--teal-text); }
+.bdg-하 { background: var(--green-bg); color: var(--green-text); }
+.bdg-rev { background: var(--amber-bg); color: var(--amber-text); }
+.card-body { padding: 22px 20px 20px; cursor: pointer; user-select: none; min-height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.card-side-lbl { font-size: 10px; letter-spacing: .6px; text-transform: uppercase; color: var(--text3); margin-bottom: 12px; display: flex; align-items: center; gap: 5px; }
+.card-side-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text3); display: inline-block; }
+.card-side-dot.q { background: var(--accent); }
+.card-side-dot.a { background: var(--teal); }
+.card-ko { font-size: 16px; font-weight: 500; color: var(--text); line-height: 1.7; }
+.card-en { font-family: 'DM Sans', sans-serif; font-size: 21px; font-style: normal; font-weight: 500; color: var(--accent-text); line-height: 1.6; margin-top: 4px; letter-spacing: -0.01em; }
+.card-hint { margin-top: 14px; font-size: 12px; color: var(--text3); }
+.card-divider { height: 0.5px; background: var(--border); margin: 0 20px; }
+.card-foot { padding: 10px 20px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.foot-lbl { font-size: 11px; color: var(--text3); }
+.d-btn { padding: 4px 12px; border-radius: 20px; font-size: 12px; border: 0.5px solid var(--border-med); background: transparent; color: var(--text2); cursor: pointer; font-family: inherit; transition: all .12s; }
+.d-btn:hover { background: var(--surface2); }
+.d-btn:active { transform: scale(.96); }
+.d-btn.on-상 { background: var(--purple-bg); color: var(--purple-text); border-color: var(--purple); font-weight: 500; }
+.d-btn.on-중 { background: var(--teal-bg); color: var(--teal-text); border-color: var(--teal); font-weight: 500; }
+.d-btn.on-하 { background: var(--green-bg); color: var(--green-text); border-color: var(--green); font-weight: 500; }
+.rev-btn { margin-left: auto; padding: 4px 14px; border-radius: 20px; font-size: 12px; border: 0.5px solid var(--border-med); background: transparent; color: var(--text2); cursor: pointer; font-family: inherit; transition: all .12s; display: flex; align-items: center; gap: 5px; }
+.rev-btn:hover { background: var(--surface2); }
+.rev-btn.on { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber); font-weight: 500; }
+
+/* 네비게이션 */
+.nav { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.nav-btn { padding: 9px 22px; border-radius: var(--r); font-size: 13px; border: 0.5px solid var(--border-med); background: var(--surface); color: var(--text2); cursor: pointer; font-family: inherit; transition: all .12s; white-space: nowrap; }
+.nav-btn:hover { background: var(--surface2); }
+.nav-btn:active { transform: scale(.97); }
+.prog-wrap { flex: 1; height: 3px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
+.prog-bar { height: 100%; background: var(--accent); border-radius: 2px; transition: width .3s; }
+.prog-txt { font-size: 12px; color: var(--text3); min-width: 46px; text-align: right; }
+
+/* 키보드 힌트 */
+.kb-hint { margin-top: 20px; text-align: center; font-size: 11px; color: var(--text3); display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.kb { display: inline-block; padding: 2px 7px; border: 0.5px solid var(--border-med); border-radius: 4px; font-size: 11px; margin-right: 3px; color: var(--text2); }
+
+/* 빈 상태 */
+.empty { text-align: center; padding: 60px 20px; color: var(--text3); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div>
+      <div class="hd-title">일상생활 필수 영어 회화 300</div>
+      <div class="hd-sub">한국어를 보고 영어 문장을 떠올려 보세요</div>
+    </div>
+    <span class="save-badge" id="saveBadge">저장됨</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n s상" id="cnt상">0</div><div class="stat-l">어려워요</div></div>
+    <div class="stat"><div class="stat-n s중" id="cnt중">0</div><div class="stat-l">보통이에요</div></div>
+    <div class="stat"><div class="stat-n s하" id="cnt하">0</div><div class="stat-l">쉬워요</div></div>
+    <div class="stat"><div class="stat-n srev" id="cntRev">0</div><div class="stat-l">★ 복습</div></div>
+  </div>
+
+  <div class="fbar">
+    <span class="fbar-lbl">난이도</span>
+    <button class="fpill on-all" onclick="setDiff('all')">전체</button>
+    <button class="fpill" onclick="setDiff('상')">어려워요</button>
+    <button class="fpill" onclick="setDiff('중')">보통</button>
+    <button class="fpill" onclick="setDiff('하')">쉬워요</button>
+    <button class="fpill" onclick="setDiff('none')">미설정</button>
+    <div class="fsep"></div>
+    <button class="fpill" id="revFilter" onclick="toggleRevFilter()">★ 복습만</button>
+  </div>
+
+  <div class="sbar">
+    <span class="fbar-lbl">섹션</span>
+    <button class="fpill on-all" onclick="setSection('all')">전체</button>
+    <button class="fpill" onclick="setSection('기초')">기초 1–100</button>
+    <button class="fpill" onclick="setSection('중급')">중급 101–200</button>
+    <button class="fpill" onclick="setSection('심화')">심화 201–300</button>
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" onclick="move(-1)">← 이전</button>
+    <div class="prog-wrap"><div class="prog-bar" id="progBar"></div></div>
+    <span class="prog-txt" id="progTxt">1 / 300</span>
+    <button class="nav-btn" onclick="move(1)">다음 →</button>
+  </div>
+
+  <div id="cardArea"></div>
+
+  <div class="kb-hint">
+    <span><kbd class="kb">←</kbd><kbd class="kb">→</kbd> 이동</span>
+    <span><kbd class="kb">Space</kbd> 뒤집기</span>
+    <span><kbd class="kb">1</kbd>어려워요 <kbd class="kb">2</kbd>보통 <kbd class="kb">3</kbd>쉬워요</span>
+    <span><kbd class="kb">R</kbd> 복습 토글</span>
+  </div>
+</div>
+
+<script>
+const ALL_CARDS = [
+  // 기초 1~100
+  ["거울을 보고 있어요","I'm looking in the mirror.","기초"],
+  ["금방 갈게요","I'll be right there.","기초"],
+  ["셔츠를 벗었습니다","I took off my shirt.","기초"],
+  ["불 좀 켜줄래요?","Can you turn on the light?","기초"],
+  ["노트북 좀 꺼 봐","Turn off the laptop.","기초"],
+  ["좋은 하루 보내세요","Have a good one.","기초"],
+  ["거의 다 왔어요","I'm almost there.","기초"],
+  ["어디 사세요?","Where do you live?","기초"],
+  ["한 시간 낮잠 잤어","I took a nap for an hour.","기초"],
+  ["어 괜찮아요 감사합니다","I'm good, thanks.","기초"],
+  ["문제 없어요","No problem.","기초"],
+  ["너무 좋죠","I'd love to.","기초"],
+  ["그거 좋은데요","That sounds great.","기초"],
+  ["아침 먹고 있는 중이에요","I'm having breakfast.","기초"],
+  ["오고 있어?","Are you coming?","기초"],
+  ["나 그렇게 안 피곤해","I'm not that tired.","기초"],
+  ["피워본 적 없어요","I've never smoked.","기초"],
+  ["밖에서 기다리고 있어","I'm waiting outside.","기초"],
+  ["개를 키우고 있어요","I have a dog.","기초"],
+  ["도움 필요하세요?","Do you need help?","기초"],
+  ["정말 창피했어요","I was really embarrassed.","기초"],
+  ["괜찮아요?","Is it okay?","기초"],
+  ["네가 맞아","You're right.","기초"],
+  ["나도 그렇게 생각해","I think so too.","기초"],
+  ["걷고 있어요","I'm walking down the street.","기초"],
+  ["왼쪽으로 가세요","Go straight and turn left.","기초"],
+  ["함께 할래요?","Will you join us?","기초"],
+  ["전혀요","Not at all.","기초"],
+  ["저 버스를 타세요","Get on the bus.","기초"],
+  ["이거 괜찮다 맛있다","It's good.","기초"],
+  ["더 드릴까요?","Do you want more?","기초"],
+  ["저 그렇게 배고프지 않아요","I'm not that hungry.","기초"],
+  ["저는 그냥 돌아보고 있어요","I'm just looking around.","기초"],
+  ["저는 택시를 탈 거예요","I will take a taxi.","기초"],
+  ["물론이죠","Of course.","기초"],
+  ["자리에 앉아 주세요","Please take a seat.","기초"],
+  ["저 좀 도와줄 수 있나요?","Can you help me out?","기초"],
+  ["도와줘서 고마워요","Thank you for your help.","기초"],
+  ["뭐라고요?","What was that?","기초"],
+  ["그녀를 생각하고 있어","I'm thinking about her.","기초"],
+  ["들어오세요","Come on in.","기초"],
+  ["모두 모여 보세요","Gather around everyone.","기초"],
+  ["괜찮아 보인다","It looks nice.","기초"],
+  ["충분한데","That's enough.","기초"],
+  ["어디서 샀어?","Where did you get it?","기초"],
+  ["누가 신경 써","Who cares?","기초"],
+  ["나 지금 너무 배불러","I'm full now.","기초"],
+  ["그녀는 정말로 사랑스러워","She is really lovely.","기초"],
+  ["그는 제법 성숙해","He is pretty mature.","기초"],
+  ["상관없어요","It doesn't matter.","기초"],
+  ["준비하고 있는 중이야","I'm getting ready.","기초"],
+  ["오늘 길 진짜 막힌다","The traffic is really bad today.","기초"],
+  ["3층에 있어요","I'm on the third floor.","기초"],
+  ["무슨 일이야?","What's the matter?","기초"],
+  ["들어가도 돼요?","Can I go in?","기초"],
+  ["너무 무리하지 마","Take it easy.","기초"],
+  ["가는 중이야","I'm on my way.","기초"],
+  ["놀랐잖아","You scared me.","기초"],
+  ["네가 결정해","It's up to you.","기초"],
+  ["정말 짜증나","I'm so annoyed.","기초"],
+  ["왜 안 돼?","Why not?","기초"],
+  ["잘 잤어?","Did you sleep well?","기초"],
+  ["해봐 도전해 봐","Go for it.","기초"],
+  ["그녀한테 전화해 보는 게 어때?","Why don't you call her?","기초"],
+  ["이거 입어봐도 돼요?","Can I try this on?","기초"],
+  ["내일 만나자","Let's meet tomorrow.","기초"],
+  ["이런 우연이 다 있네","What a coincidence.","기초"],
+  ["내가 지금 좀 급해 가지고","I'm in a rush.","기초"],
+  ["운전할 수 있어?","Can you drive?","기초"],
+  ["전혀 안 마셨어요","I didn't drink at all.","기초"],
+  ["별 일 아니야","It's no big deal.","기초"],
+  ["오늘 하루 어땠어?","How was your day?","기초"],
+  ["그거 말 되는데","That makes sense.","기초"],
+  ["내 옆에 앉아","Sit next to me.","기초"],
+  ["기분이 나아지고 있어","I'm feeling better.","기초"],
+  ["할 수 있어","You can do it.","기초"],
+  ["재밌겠는데","That sounds fun.","기초"],
+  ["이거 되게 흥미롭더라","I found it interesting.","기초"],
+  ["너 괜찮아?","Are you okay?","기초"],
+  ["나 안 취했어 살짝 알딸딸해","I'm not drunk. I'm a little tipsy.","기초"],
+  ["방금 들었어?","Did you hear that?","기초"],
+  ["포기하지 마","Don't give up.","기초"],
+  ["지금 몇 시예요?","What time is it now?","기초"],
+  ["믿어 줘 제발","Trust me, please.","기초"],
+  ["다시 말해 줄 수 있어요?","Could you repeat that?","기초"],
+  ["이럴 줄 알았어","I knew it.","기초"],
+  ["뭔가 잘못됐어","Something is wrong.","기초"],
+  ["잘 놀고 있어","I'm having fun.","기초"],
+  ["친구들이랑 놀고 있는 중이야","I'm hanging out with my friend.","기초"],
+  ["부모님을 존경해","I respect my parents.","기초"],
+  ["아까 기분 안 좋았어","I was upset earlier.","기초"],
+  ["이거 얼마예요?","How much is it?","기초"],
+  ["핸드폰이 꺼졌어","My phone is dead.","기초"],
+  ["지루해?","Are you bored?","기초"],
+  ["다음에","Maybe next time.","기초"],
+  ["옷 입어","Get dressed.","기초"],
+  ["양치하고 있는 중이에요","I'm brushing my teeth.","기초"],
+  ["한 시간 걸려요","It takes an hour.","기초"],
+  ["금방 돌아올게요","I'll be right back.","기초"],
+  ["신발 신고 있는 중이야","I'm putting on my shoes.","기초"],
+  // 중급 101~200
+  ["다음 역에서 내려요","I will get off at the next station.","중급"],
+  ["어떻게 생각해?","What do you think about it?","중급"],
+  ["오늘 아침에 컨디션이 안 좋았어","I wasn't feeling well this morning.","중급"],
+  ["엄마 닮았다","You look like your mother.","중급"],
+  ["이제 여름인가 봐","It feels like summer.","중급"],
+  ["커피 한잔 주세요","Could I get a coffee?","중급"],
+  ["나도 그럴 수 있으면 좋겠다","I wish I could.","중급"],
+  ["신경 쓰지 마세요","Never mind.","중급"],
+  ["신경 안 써요","I don't care about it.","중급"],
+  ["조금만 천천히 얘기해 줄래요?","Can you speak more slowly?","중급"],
+  ["나는 꾸준하게 영어 공부를 해요","I study English consistently.","중급"],
+  ["괜찮으실까요?","Do you mind?","중급"],
+  ["괜찮다면 안 말할래요","I'd rather not say.","중급"],
+  ["유감이지만 어쩔 수가 없네요","I'm afraid I can't.","중급"],
+  ["메이크업 지우는 중이야","I'm washing off my makeup.","중급"],
+  ["몇 시에 도착해?","What time will you be there?","중급"],
+  ["전혀 예측 못했어","I didn't expect that.","중급"],
+  ["Instagram 하세요?","Are you on Instagram?","중급"],
+  ["너 걱정했잖아","I was worried about you.","중급"],
+  ["그거 궁금한데","I'm curious about it.","중급"],
+  ["그는 나쁜 사람처럼 보이지 않아","He doesn't look like a bad person.","중급"],
+  ["내가 널 도와주기를 바래?","Do you want me to help you?","중급"],
+  ["생각 안 해봤어","I haven't thought about it.","중급"],
+  ["난 좀 쉴 시간이 필요해","I need some time to unwind.","중급"],
+  ["힘들겠다","That must be tough.","중급"],
+  ["행복했겠는데","You must have been happy.","중급"],
+  ["전혀 모르겠어","I have no idea.","중급"],
+  ["네가 좋아할 줄 알았어","I knew you'd like it.","중급"],
+  ["핸드폰 하고 있는 중이야","I'm checking my phone.","중급"],
+  ["숨차","I'm out of breath.","중급"],
+  ["달리기 하러 가는 거 좋아해","I like going for a run.","중급"],
+  ["나랑 안 맞아","It's not my thing.","중급"],
+  ["나 축구 진짜 좋아해","I'm a big fan of soccer.","중급"],
+  ["화장실이 어디예요?","Where is the restroom?","중급"],
+  ["이제 가봐야겠다","I've got to go now.","중급"],
+  ["만나서 반가웠어요","It was nice meeting you.","중급"],
+  ["어떤 일 하세요?","What do you do?","중급"],
+  ["거기가 본 적 있어요?","Have you ever been there before?","중급"],
+  ["이거 진짜 최고다","It is the best ever.","중급"],
+  ["나 그거 강추해","I highly recommend that.","중급"],
+  ["이게 내 최애 영화야","This is my all time favorite movie.","중급"],
+  ["나 드라마 정주행했어","I binge-watched a drama series.","중급"],
+  ["미안 내 잘못이야","Sorry, my mistake.","중급"],
+  ["무슨 말인지 모르겠어","I didn't get it.","중급"],
+  ["서두르지 말자","Let's take things slow.","중급"],
+  ["배달시켜 먹을까?","Should we order delivery?","중급"],
+  ["끝나고 맥주 한잔 어때?","How about getting a beer after this?","중급"],
+  ["그거 좋은 계획이다","That sounds like a plan.","중급"],
+  ["소리 좀 줄여 주실래요?","Can you turn down the volume?","중급"],
+  ["단어가 생각이 안 나","I can't think of the word.","중급"],
+  ["나 그렇게 안 슬펐어","I wasn't that sad.","중급"],
+  ["나 거의 울 뻔했잖아","I almost cried.","중급"],
+  ["손가락을 베었어","I cut my finger.","중급"],
+  ["발목을 삐었어","I twisted my ankle.","중급"],
+  ["초대해 줘서 고마워요","Thanks for having me.","중급"],
+  ["여기서 그렇게 안 멀어요","It's not that far from here.","중급"],
+  ["왜 영어를 배우기로 하셨어요?","What made you learn English?","중급"],
+  ["항상 똑같죠","Same as usual.","중급"],
+  ["이보다 좋을 순 없어","It couldn't be better.","중급"],
+  ["운동하는 거 좋아하세요?","Do you like working out?","중급"],
+  ["그녀가 올 줄 알았는데","I thought she would come.","중급"],
+  ["난 겨울보다 여름이 좋아","I prefer summer to winter.","중급"],
+  ["지금 집에 가는 게 낫겠다","I'd rather go home now.","중급"],
+  ["어제 바빴어?","Were you busy yesterday?","중급"],
+  ["내가 그걸 왜 하냐","Why would I do that?","중급"],
+  ["너 왜 그랬어?","Why would you do that?","중급"],
+  ["나 그녀한테 호감 있어","I have feelings for her.","중급"],
+  ["그한테 반했어","I have a crush on him.","중급"],
+  ["어때요?","How do I look?","중급"],
+  ["냄새 너무 좋다","It smells really good.","중급"],
+  ["티 나?","Is it obvious?","중급"],
+  ["예전에 공부 많이 했었는데","I used to study a lot.","중급"],
+  ["뭔가 재밌는 거 하고 싶은데","I feel like doing something fun.","중급"],
+  ["얼굴에 주름 생겼어","I got wrinkles on my face.","중급"],
+  ["많을수록 좋지","The more the better.","중급"],
+  ["환불할 수 있을까요?","Can I get a refund?","중급"],
+  ["실례합니다","Sorry to bother you.","중급"],
+  ["내 핸드폰 봤어?","Have you seen my phone?","중급"],
+  ["출근 어떻게 하세요?","How do you get to work?","중급"],
+  ["귀찮아","I can't be bothered.","중급"],
+  ["늦게까지 자고 싶어","I wanna sleep in.","중급"],
+  ["나 그랑 헤어졌어","I broke up with him.","중급"],
+  ["한 잔 더 할래?","Do you want another drink?","중급"],
+  ["더 이상 못 참아","I can't stand it anymore.","중급"],
+  ["어디 갔다 왔어?","Where have you been?","중급"],
+  ["좋은 생각 아닌 거 같은데","I don't think it's a good idea.","중급"],
+  ["너 알바 아니잖아","It's not your business.","중급"],
+  ["너무 친절하다","It's kind of you.","중급"],
+  ["끝났다","I'm done with it.","중급"],
+  ["뭔가 쎄한데","Something feels off.","중급"],
+  ["저는 30대 중간이에요","I'm in my mid-30s.","중급"],
+  ["너 생각만큼 어렵지 않네","It's not as hard as I think.","중급"],
+  ["막 나가려던 참이야","I'm about to go out.","중급"],
+  ["누구 만나고 있어","I'm seeing someone.","중급"],
+  ["월요일까지 제출하세요","Hand in by Monday.","중급"],
+  ["봤어 방금?","Did you see that?","중급"],
+  ["무슨 일이야?","What happened?","중급"],
+  ["아침에 일찍 일어나려고 하고 있어","I try to wake up early in the morning.","중급"],
+  ["시간 진짜 빠르다","Time flies.","중급"],
+  ["고양이 키우고 싶다","I'd like to get a cat.","중급"],
+  // 심화 201~300
+  ["나 결혼한다","I'm going to get married.","심화"],
+  ["나한테 말해 줘","Please let me know.","심화"],
+  ["강아지 산책 중이야","I'm taking my dog for a walk.","심화"],
+  ["10년 됐네","It's been 10 years.","심화"],
+  ["오래됐다","It's been a while.","심화"],
+  ["그거 진짜 거슬리네","That's so annoying.","심화"],
+  ["어쩔 수 없어","I can't help it.","심화"],
+  ["잠깐 제 가방 좀 봐 주실래요?","Can you watch my bag for a moment?","심화"],
+  ["너 잘못 아니야","It's not your fault.","심화"],
+  ["좋아해서 다행이네","I'm glad you like it.","심화"],
+  ["가족들이랑 좋은 시간 보냈어요","I had a good time with my family.","심화"],
+  ["우리 그냥 집에서 쉴까?","Why don't we just rest at home?","심화"],
+  ["내가 뒤를 봐줄게","I've got your back.","심화"],
+  ["그녀는 진짜 못됐어","She is so mean.","심화"],
+  ["내 미래가 불안해","I'm anxious about my future.","심화"],
+  ["우리 아빠는 되게 느긋한 사람이야","My father is an easy-going person.","심화"],
+  ["우리 엄마는 배려심 있는 사람이야","My mother is a considerate person.","심화"],
+  ["내향적이세요 외향적이세요?","Are you introverted or extroverted?","심화"],
+  ["늦어서 죄송해요","I'm sorry, I'm late.","심화"],
+  ["너무 보람차","It's so rewarding.","심화"],
+  ["화요일에 보자","See you on Tuesday.","심화"],
+  ["5월에 30살이 돼요","I will turn 30 this May.","심화"],
+  ["이것 좀 떼 줘","Take it off.","심화"],
+  ["나 못 할 거 같아","I don't think I can do it.","심화"],
+  ["파티에 올 거야?","Will you come to the party?","심화"],
+  ["파티에 못 가","I can't make it to the party.","심화"],
+  ["내가 망쳤어","I ruined everything.","심화"],
+  ["결과가 실망스러워","I was disappointed with the result.","심화"],
+  ["뭐가 됐든 난 할 거야","No matter what, I will.","심화"],
+  ["침대에 눕고 싶다","I wanna lie down on the bed.","심화"],
+  ["내 생각엔 그랑 대화를 해 봐야겠어","I think I should talk to him.","심화"],
+  ["사진 좀 찍어 주실 수 있나요?","Could you take a picture of me?","심화"],
+  ["바닥 쓸었어","I swept the floor.","심화"],
+  ["청소기 좀 돌려줄 수 있어?","Can you vacuum the floor?","심화"],
+  ["내려가고 있는 중이야","I'm going downstairs.","심화"],
+  ["위로 올라와","Come upstairs.","심화"],
+  ["길을 잃은 거 같은데","I think I got lost.","심화"],
+  ["뭐든지 편하게 물어봐","Feel free to ask me anything.","심화"],
+  ["점점 나아지고 있어","It's getting better and better.","심화"],
+  ["빨리 나았으면 좋겠어","I hope you get better soon.","심화"],
+  ["그거 잘 어울린다","That looks good on you.","심화"],
+  ["저는 파스타 먹을게요","I will have the pasta.","심화"],
+  ["점점 익숙해지고 있어","I'm getting used to it.","심화"],
+  ["뭐 추천하시나요?","What do you recommend?","심화"],
+  ["아깝다","That was so close.","심화"],
+  ["10분이면 준비돼요","It will be ready in 10 minutes.","심화"],
+  ["더 필요한 거 있으세요?","Do you need anything else?","심화"],
+  ["한 번 더 확인해 볼게요","Let me double check.","심화"],
+  ["이거 큰 사이즈 있어요?","Do you have this in a larger size?","심화"],
+  ["그만둬","Knock it off.","심화"],
+  ["안 속아","I don't buy it.","심화"],
+  ["몰랐어","I didn't know that.","심화"],
+  ["너 되게 잘했는데","You did a pretty good job.","심화"],
+  ["새치기 하지 마세요","Don't cut in line.","심화"],
+  ["굳이 왜?","Why?","심화"],
+  ["그녀에게 편지를 썼어","I wrote a letter to her.","심화"],
+  ["내가 쏠게","It's on me.","심화"],
+  ["내가 할게","I'm on it.","심화"],
+  ["간다","I'm off.","심화"],
+  ["나 갈게","I'm leaving.","심화"],
+  ["노력하고 있는 중이야","I'm working on it.","심화"],
+  ["힘내","Hang in there.","심화"],
+  ["어떻게 돼가고 있어?","How is it going?","심화"],
+  ["잘 진행되고 있어","Everything is going well.","심화"],
+  ["그냥 해 봐","Just give it a shot.","심화"],
+  ["운동할까 생각 중이야","I'm thinking of working out.","심화"],
+  ["혹시 모르니까","Just in case.","심화"],
+  ["잠깐만","Hold on.","심화"],
+  ["오늘 무슨 약속 있어?","Do you have any plans for today?","심화"],
+  ["생각나는 게 없는데","Nothing comes to mind.","심화"],
+  ["최근에 달리기에 빠졌어","I've been into running lately.","심화"],
+  ["아침은 거의 안 먹어","I rarely eat breakfast.","심화"],
+  ["딱히 별거 없어","Nothing in particular.","심화"],
+  ["가끔 맥주 마셔","I drink beer every once in a while.","심화"],
+  ["뭐가 더 좋아?","Which do you prefer?","심화"],
+  ["요즘에 뭐에 관심 있어?","What are you into these days?","심화"],
+  ["취미가 뭐예요?","What do you do for fun?","심화"],
+  ["저는 규칙적으로 필라테스를 해요","I do pilates regularly.","심화"],
+  ["시간 다 됐어요","Time's up.","심화"],
+  ["무슨 말 하는지 알아","I know what you mean.","심화"],
+  ["너도 할래?","Are you up for it?","심화"],
+  ["이번에는 안 돼","I can't this time.","심화"],
+  ["저 낯을 가려요","I'm shy around new people.","심화"],
+  ["목요일에 시간 돼?","Are you free on Thursday?","심화"],
+  ["좀 쉬자","Let's take a break.","심화"],
+  ["커피 사왔어","I got you a coffee.","심화"],
+  ["펜 좀 줄래?","Can you get me the pen?","심화"],
+  ["살이 좀 빠졌어","I've lost some weight.","심화"],
+  ["살찌고 싶다","I wanna put on some weight.","심화"],
+  ["복잡해","It's confusing.","심화"],
+  ["너를 기다리고 있었어","I was waiting for you.","심화"],
+  ["그대로만 계속해","Keep up the good work.","심화"],
+  ["이게 요즘 유행이야","It's popular these days.","심화"],
+  ["왜 일찍 안 말했어?","Why didn't you tell me earlier?","심화"],
+  ["뭔가 단 게 당기는데","I feel like eating something sweet.","심화"],
+  ["진짜로","I mean it.","심화"],
+  ["난 안 그럴 거야","I wouldn't.","심화"],
+  ["그럴 여유가 없어","I can't afford it.","심화"],
+  ["해낼 줄 알았어","I knew you'd make it.","심화"],
+  ["수고하셨습니다","You did a great job.","심화"],
+];
+
+const STORAGE_KEY = 'fc_eng300_v1';
+let state = { diff: {}, rev: {} };
+let filterDiff = 'all';
+let filterRev = false;
+let filterSection = 'all';
+let filtered = [];
+let cur = 0;
+let flipped = false;
+
+function load() {
+  try { const s = localStorage.getItem(STORAGE_KEY); if (s) state = JSON.parse(s); } catch(e){}
+}
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); showSaveBadge(); } catch(e){}
+}
+function showSaveBadge() {
+  const b = document.getElementById('saveBadge');
+  b.classList.add('show');
+  setTimeout(() => b.classList.remove('show'), 1800);
+}
+
+function getFiltered() {
+  return ALL_CARDS.filter((_, i) => {
+    const d = state.diff[i];
+    const r = !!state.rev[i];
+    if (filterSection !== 'all' && ALL_CARDS[i][2] !== filterSection) return false;
+    if (filterRev && !r) return false;
+    if (filterDiff === 'all') return true;
+    if (filterDiff === 'none') return !d;
+    return d === filterDiff;
+  });
+}
+
+function apply() {
+  filtered = getFiltered();
+  if (cur >= filtered.length) cur = Math.max(0, filtered.length - 1);
+  flipped = false;
+  render();
+}
+
+function render() {
+  updateStats();
+  const area = document.getElementById('cardArea');
+  if (filtered.length === 0) {
+    area.innerHTML = '<div class="empty">조건에 맞는 카드가 없습니다</div>';
+    document.getElementById('progTxt').textContent = '0 / 0';
+    document.getElementById('progBar').style.width = '0%';
+    return;
+  }
+  const idx = filtered[cur].__idx;
+  const [ko, en, sec] = filtered[cur];
+  const globalIdx = ALL_CARDS.indexOf(filtered[cur]);
+  const d = state.diff[globalIdx];
+  const r = !!state.rev[globalIdx];
+  const num = cur + 1;
+  const total = filtered.length;
+  document.getElementById('progTxt').textContent = `${num} / ${total}`;
+  document.getElementById('progBar').style.width = `${(num/total)*100}%`;
+
+  const secColor = sec === '기초' ? 'accent' : sec === '중급' ? 'teal' : 'purple';
+  const secLabel = sec === '기초' ? '기초 1–100' : sec === '중급' ? '중급 101–200' : '심화 201–300';
+
+  let badges = '';
+  if (d) badges += `<span class="bdg bdg-${d}">${d === '상' ? '어려워요' : d === '중' ? '보통' : '쉬워요'}</span>`;
+  if (r) badges += `<span class="bdg bdg-rev">★ 복습</span>`;
+
+  const cardNum = ALL_CARDS.indexOf(filtered[cur]) + 1;
+
+  area.innerHTML = `
+  <div class="card" id="mainCard">
+    <div class="card-head">
+      <div class="card-meta">
+        <span class="card-no">#${cardNum}</span>
+        <span class="card-section">${secLabel}</span>
+      </div>
+      <div class="badges">${badges}</div>
+    </div>
+    <div class="card-body center" onclick="flip()">
+      <div class="card-side-lbl">
+        <span class="card-side-dot ${flipped ? 'a' : 'q'}"></span>
+        ${flipped ? 'English' : '한국어'}
+      </div>
+      ${flipped
+        ? `<div class="card-en">${en}</div>`
+        : `<div class="card-ko">${ko}</div>`
+      }
+      ${!flipped ? `<div class="card-hint">클릭하면 영어 문장이 나와요</div>` : ''}
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-foot">
+      <span class="foot-lbl">난이도</span>
+      <button class="d-btn ${d==='상'?'on-상':''}" onclick="setD(${globalIdx},'상')">어려워요</button>
+      <button class="d-btn ${d==='중'?'on-중':''}" onclick="setD(${globalIdx},'중')">보통</button>
+      <button class="d-btn ${d==='하'?'on-하':''}" onclick="setD(${globalIdx},'하')">쉬워요</button>
+      <button class="rev-btn ${r?'on':''}" onclick="toggleRev(${globalIdx})">★ ${r?'복습중':'복습'}</button>
+    </div>
+  </div>`;
+}
+
+function updateStats() {
+  let 상=0, 중=0, 하=0, rev=0;
+  ALL_CARDS.forEach((_, i) => {
+    const d = state.diff[i];
+    if (d === '상') 상++;
+    else if (d === '중') 중++;
+    else if (d === '하') 하++;
+    if (state.rev[i]) rev++;
+  });
+  document.getElementById('cnt상').textContent = 상;
+  document.getElementById('cnt중').textContent = 중;
+  document.getElementById('cnt하').textContent = 하;
+  document.getElementById('cntRev').textContent = rev;
+}
+
+function flip() { flipped = !flipped; render(); }
+
+function move(dir) {
+  if (filtered.length === 0) return;
+  cur = (cur + dir + filtered.length) % filtered.length;
+  flipped = false;
+  render();
+}
+
+function setD(globalIdx, d) {
+  if (state.diff[globalIdx] === d) delete state.diff[globalIdx];
+  else state.diff[globalIdx] = d;
+  save(); render();
+}
+
+function toggleRev(globalIdx) {
+  state.rev[globalIdx] = !state.rev[globalIdx];
+  save(); render();
+}
+
+function setDiff(d) {
+  filterDiff = d;
+  document.querySelectorAll('.fbar .fpill').forEach(b => {
+    b.className = 'fpill';
+    const t = b.textContent.trim();
+    if ((d==='all'&&t==='전체')||(d==='상'&&t==='어려워요')||(d==='중'&&t==='보통')||(d==='하'&&t==='쉬워요')||(d==='none'&&t==='미설정')) {
+      b.classList.add(`on-${d}`);
+    }
+  });
+  cur = 0; apply();
+}
+
+function toggleRevFilter() {
+  filterRev = !filterRev;
+  const btn = document.getElementById('revFilter');
+  btn.className = 'fpill' + (filterRev ? ' on-rev' : '');
+  cur = 0; apply();
+}
+
+function setSection(s) {
+  filterSection = s;
+  document.querySelectorAll('.sbar .fpill').forEach(b => {
+    b.className = 'fpill';
+    const t = b.textContent.trim();
+    if ((s==='all'&&t==='전체')||(s==='기초'&&t==='기초 1–100')||(s==='중급'&&t==='중급 101–200')||(s==='심화'&&t==='심화 201–300')) {
+      b.classList.add('on-all');
+    }
+  });
+  cur = 0; apply();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') move(-1);
+  else if (e.key === 'ArrowRight') move(1);
+  else if (e.key === ' ') { e.preventDefault(); flip(); }
+  else if (filtered.length > 0) {
+    const gi = ALL_CARDS.indexOf(filtered[cur]);
+    if (e.key === '1') setD(gi, '상');
+    else if (e.key === '2') setD(gi, '중');
+    else if (e.key === '3') setD(gi, '하');
+    else if (e.key === 'r' || e.key === 'R') toggleRev(gi);
+  }
+});
+
+// 각 카드에 인덱스 부여
+ALL_CARDS.forEach((c, i) => c.__idx = i);
+
+load();
+apply();
+</script>
+</body>
+</html>
